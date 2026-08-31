@@ -1,6 +1,6 @@
 # DataAssistant AI — Architecture
 
-> **The product is live: [app.dataassistant-ai.com](https://app.dataassistant-ai.com)** · marketing: [dataassistant-ai.com](https://www.dataassistant-ai.com) (EN / ES / FR / TH / zh-TW)
+> **This product is live: [app.dataassistant-ai.com](https://app.dataassistant-ai.com)** · marketing: [dataassistant-ai.com](https://www.dataassistant-ai.com) (EN / ES / FR / TH / zh-TW)
 >
 > The code is private — it's a commercial SaaS. This repository documents **how it is built**: the architecture, the trade-offs, and the operational design. Written by its author, [David Chen](https://github.com/cooldavidie), who designed and built the entire system solo.
 
