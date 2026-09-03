@@ -83,6 +83,8 @@ New tenants start on the safe side of this gate: the moment a tenant's first kno
 - A checked-in **RAG eval harness** with regression cases — including security-flavored cases (prompt-injection attempts inside customer emails) and real past failures (the locale number-normalization case came from a failing eval).
 - **Chaos tests** — Claude API down, malformed model output, hallucinated figures — assert the system degrades to "hold for human" rather than "send unverified."
 - Golden behaviors are pinned so a prompt tweak that breaks grounding fails CI, not production.
+- **Evals run in both directions** — attack and noise cases that must be caught, and correct-draft probes that must *not* be flagged. A guard that cries wolf on good drafts costs reviewer trust, which is the scarcest resource in a human-in-the-loop product.
+- **The security suite is scheduled, not ceremonial** — it runs weekly in the cloud with alerting, so model or prompt drift is caught between releases. Latest recorded results are in the [overview](../README.md#verifying-an-ai-product).
 
 ---
 

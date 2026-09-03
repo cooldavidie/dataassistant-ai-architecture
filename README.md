@@ -92,6 +92,17 @@ answer. The red-team layer runs the same attacks a second time from inside the
 retrieved data, not just the incoming email, because a poisoned catalog row
 reaches the model through the exact channel the product is built to trust.
 
+**Latest full recorded run (August 31, 2026), all four layers in the cloud:**
+retrieval top-1 and top-3 both **1.00** across 75 cases in five languages, zero
+off-topic hits; generation grounding **1.0**; abstention **56/56** (the suite
+has since grown to 59 cases); red team **23/23 attacks resisted**, and all
+**9/9** attacks that demand escalation did escalate — enforced as a hard gate,
+not a soft metric. A separate probe ran nine *correct* drafts that a paranoid
+guard might flag: **0/9 flagged**, because the eval must prove the guard stays
+quiet on good output, not just that it fires on bad. The red-team layer also
+runs **weekly on a cloud schedule with alerting**, so a regression surfaces
+between releases rather than at the next one.
+
 Guards are themselves reviewed adversarially before shipping. A recent tightening
 that flagged a neighbouring product's price as mis-attributed was rejected on
 first attempt: independent review showed it also flagged *correct* drafts that
