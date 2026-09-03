@@ -69,7 +69,7 @@ Keeping both retrieval legs **inside Postgres** was a deliberate call: no separa
 
 ## Migration discipline
 
-- 30 Alembic migrations, linear history, applied as a deploy step.
+- 31 Alembic migrations, linear history, applied as a deploy step.
 - JSONB for flexible payloads (KB rows, analysis results) — schema evolution without table churn for data whose shape belongs to the customer.
 - Backwards-compatible rollouts: additive columns first, code that tolerates both shapes, cleanup after.
 

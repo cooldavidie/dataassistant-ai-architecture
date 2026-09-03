@@ -42,6 +42,16 @@ Treating LLM output as untrusted is the design center of the whole pipeline, bec
 
 The general stance: **prompts reduce the frequency of bad output; deterministic guards bound its consequences.** A human approval queue in front of outbound mail is the final control, and high-confidence auto-send is a per-tenant opt-in, not a default.
 
+## One pipeline, one gate
+
+"A human stands in front of every send" is only worth claiming if it is a property of the code, not a description of the happy path. An internal architecture audit (August 2026) checked exactly that — and found one violation: a legacy "autonomous agent" module from the project's earliest commits, predating the entire guard chain, in which model output could reach a send call with no grounding guard, no confidence gate, and no approval queue.
+
+The investigation established that the path had never functioned in production — the frontend had no way to supply the credential it required, one of its queries used SQLite-only syntax that fails outright on PostgreSQL, and production logs showed zero invocations — but *inert* is not the same as *absent*. Dead code that contradicts a safety invariant is a liability: it can be resurrected by a well-meaning refactor, and it makes the invariant a matter of belief rather than fact.
+
+The resolution was deletion, not a guard bolted on: the module duplicated what the Smart Reply pipeline already does properly, so the correct amount of it is zero. The deletion shipped with regression tests that scan the live API surface and assert the removed routes stay gone. Since then the system has exactly one path by which AI-generated text can reach a customer, and that path runs through every control on this page.
+
+Two habits this episode reinforced: audits must include the question "does any code path bypass the story we tell?", and the fix for an unsafe path found dormant is to remove it while it is still dormant.
+
 ## Supply chain & monitoring
 
 - `pip-audit` runs in CI on every push (dependency CVE scan).

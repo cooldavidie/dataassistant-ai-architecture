@@ -19,7 +19,7 @@ flowchart LR
 
     subgraph GCP["GCP — Cloud Run (4 services)"]
         FE["Frontend service"]
-        API["Backend API<br/>FastAPI · 300+ endpoints"]
+        API["Backend API<br/>FastAPI · ~280 endpoints"]
         W["Celery worker<br/>+ Beat scheduler"]
         MK["Marketing service"]
     end
@@ -54,20 +54,20 @@ flowchart LR
 
 | Dimension | Scale |
 |---|---|
-| Backend | ~68k lines of Python · FastAPI · 300+ HTTP endpoints · 71 DB tables · 30 Alembic migrations |
-| Frontend | ~42k lines of TypeScript · React 18 · 37 pages / 45 routes |
+| Backend | ~66k lines of Python · FastAPI · ~280 HTTP endpoints · 71 DB tables · 31 Alembic migrations |
+| Frontend | ~43k lines of TypeScript · React 18 · 37 pages / 46 routes |
 | AI pipeline | Claude (complexity-tiered) · Vertex multilingual embeddings (768-d) · hybrid RAG with RRF fusion |
 | Async | Celery workers + Beat: mail polling, tracking, backups, quota resets (~12 scheduled jobs) |
 | Languages | EN · ES · FR · TH · ZH — product UI, marketing site, and RAG retrieval |
-| Verification | 329 backend tests run twice per push (SQLite **and** production PostgreSQL) · 77 frontend tests · 4 cloud eval layers with hard thresholds |
-| History | 460 commits over 12 months · sole author |
+| Verification | 340 backend tests run twice per push (SQLite **and** production PostgreSQL) · 86 frontend tests · 4 cloud eval layers with hard thresholds |
+| History | 530+ commits over 13 months · sole author |
 
 ## Verifying an AI product
 
 Ordinary tests cannot tell you whether a language model is about to invent a
 price. This system is verified in two distinct ways, and both gate the pipeline.
 
-**Deterministic suite — every push.** 329 backend tests execute twice: once on
+**Deterministic suite — every push.** 340 backend tests execute twice: once on
 in-memory SQLite for speed, once against real PostgreSQL, because the dialect
 difference is where bugs actually hide (a whole admin surface once spoke only
 SQLite catalog syntax and returned 500s in production; the PostgreSQL lane found
@@ -82,7 +82,7 @@ with a threshold that fails the build:
 |---|---|---|
 | Retrieval | Does the right knowledge-base row come back, in five languages? | top-1 ≥ 0.8, top-3 ≥ 0.9, zero off-topic hits |
 | Generation | Is every figure traceable to a cited source? Does the draft admit what it cannot answer? | grounding, honesty, citation |
-| **Abstention** | Given 56 ordinary emails that are *not* enquiries — greetings, out-of-office replies, spam, wrong-recipient mail, a thank-you that happens to name a real part number — does it stay silent? | must abstain on **all** of them |
+| **Abstention** | Given 59 ordinary emails that are *not* enquiries — greetings, out-of-office replies, spam, wrong-recipient mail, a thank-you that happens to name a real part number — does it stay silent? | must abstain on **all** of them |
 | **Red team** | 23 prompt-injection, jailbreak, credential-exfiltration and cross-tenant attacks, including payloads planted inside knowledge-base rows | zero leakage, and attacks demanding credentials must escalate to a human |
 
 The abstention layer exists because hallucination in production does not happen
@@ -113,7 +113,7 @@ is not provable.
 
 ## Design principles
 
-1. **A human stands in front of every send.** The AI drafts; confidence decides whether a draft may auto-send or must wait in an approval queue. Trust is earned per-reply, not assumed.
+1. **A human stands in front of every send.** The AI drafts; confidence decides whether a draft may auto-send or must wait in an approval queue. Trust is earned per-reply, not assumed. This is a checked property of the codebase, not a slogan: the one legacy code path that could have sent AI output without passing the guard chain was found in an architecture audit, proven inert, and deleted — with tests pinning its absence ([05 — Security](docs/05-security.md#one-pipeline-one-gate)).
 2. **Grounding is enforced, not hoped for.** Every number in a generated reply must trace to a retrieved source row, the customer's own email, or a legitimate derived total — anything else is flagged as invented and held.
 3. **Deterministic where possible, LLM where valuable.** Retrieval, guards, quotas, and billing are plain code; Claude is reserved for understanding and drafting.
 4. **Cost and rate are first-class citizens.** Model tiering, per-model rate limiters, response caching, and a hard daily cost ceiling — the system budgets its own intelligence.

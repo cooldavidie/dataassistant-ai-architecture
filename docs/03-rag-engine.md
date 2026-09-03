@@ -76,6 +76,8 @@ Each draft carries a blended confidence score — retrieval strength weighted at
 - **High confidence** — eligible for auto-send (per-tenant policy).
 - **Otherwise** — the draft waits in an approval queue where a reviewer can send, edit, regenerate with a different tone or KB scope, or discard. Queue entries expire after 48 hours (stale drafts are a liability, not an asset) with restore available.
 
+New tenants start on the safe side of this gate: the moment a tenant's first knowledge-base rows land, a default catch-all rule is created **in draft mode with approval required and a conservative confidence threshold** — so the earliest drafts a team ever sees all arrive in the queue. Auto-send is something a tenant deliberately turns on after watching the drafts, never something they discover already running.
+
 ## Evaluated like code
 
 - A checked-in **RAG eval harness** with regression cases — including security-flavored cases (prompt-injection attempts inside customer emails) and real past failures (the locale number-normalization case came from a failing eval).

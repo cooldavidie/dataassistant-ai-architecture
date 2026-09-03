@@ -44,7 +44,7 @@ flowchart TB
 - **Per-service Cloud Build configs** (5 YAML files): build the image, push, deploy to Cloud Run with `--update-secrets` so runtime secrets come from **Secret Manager at deploy time**. Images are secret-free; a leaked image leaks no credentials.
 - **Cloud SQL access** goes through the Cloud SQL connector/proxy rather than exposed IPs.
 - **Local parity** via docker-compose: Postgres + Redis + API + worker mirror the production topology, so "works locally" means the same wiring, not a different one.
-- **Schema changes** ship as Alembic migrations (30 to date) — applied as a deploy step, never by hand.
+- **Schema changes** ship as Alembic migrations (31 to date) — applied as a deploy step, never by hand.
 
 ## CI — and the incident that created it
 
